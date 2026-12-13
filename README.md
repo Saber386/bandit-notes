@@ -16,6 +16,9 @@ Welcome, traveller! These are my notes from [OverTheWire Bandit](https://overthe
 | 4 → 5 | Ten suspects, one human | `file` |
 | 5 → 6 | Needle in a haystack | `find` |
 | 6 → 7 | Needle in *every* haystack | `find /` |
+| 7 → 8 | The one magic word | `grep` |
+| 8 → 9 | The lonely line | `sort` + `uniq` |
+| 9 → 10 | Words in the noise | `strings` |
 
 ---
 
@@ -116,6 +119,42 @@ The file is *somewhere on the server*. No pressure.
 - `>` **overwrites** a file, `<` reads from one. Never use `>` just to read, unless you enjoy heartbreak.
 - `*` skips hidden files by default.
 - `cd` only enters directories. In `ls -l`, a line starting with `d` is a directory and `-` is a regular file.
+
+## Level 7 → 8: The one magic word
+
+A huge `data.txt`, and the password sits next to the word `millionth`. Scrolling is not a strategy.
+
+**The move:** `grep "millionth" data.txt`
+
+**Loot collected:**
+- `grep <pattern> <file>` prints only the lines that contain the pattern.
+- `find` searches *for* files; `grep` searches *inside* them.
+- Check the size first with `ls -la`. Big file? Don't `cat` it.
+- Handy flags: `-i` (ignore case), `-n` (line numbers), `-r` (search folders too), `-v` (lines that *don't* match).
+
+## Level 8 → 9: The lonely line
+
+A crowd of repeated lines, and exactly one that showed up alone.
+
+**The move:** `sort data.txt | uniq -u`
+
+**Loot collected:**
+- `|` (the pipe) feeds one command's output into the next.
+- `uniq` only spots duplicates that are *next to each other*, so `sort` first.
+- `uniq -u` keeps lines that appear once, `-d` the repeated ones, `-c` counts each line.
+- In a `man` page, check SYNOPSIS first for the flag list. `q` to quit.
+
+## Level 9 → 10: Words in the noise
+
+The file is mostly binary gibberish, with a few readable words hiding behind some `=` signs.
+
+**The move:** `strings data.txt | grep "===="`
+
+**Loot collected:**
+- `grep` on a binary file just says "binary file matches", which helps nobody.
+- `strings` pulls the readable text out of a binary file.
+- A more specific pattern means less noise (`====` beats `=`).
+- Running `strings` on an unknown binary is a usual first step in malware analysis and CTFs.
 
 ---
 
