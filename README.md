@@ -2,24 +2,24 @@
 
 Welcome, traveller! These are my notes from [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), a game where the treasure is a password and the dragon is a file called `-`.
 
-> 🚨 **Spoiler alert!** Solutions ahead (but no, I haven't given you the passwords 😜). Wrestle with each level yourself first. The "aha!" is the best part, and I'd hate to steal yours.
+> 🚨 **Spoiler alert!** Solutions ahead (but no, I haven't given you the passwords). Wrestle with each level yourself first. The "aha!" is the best part, and I'd hate to steal yours.
 
-## 🗺️ The quest map
+## The quest map
 
 | Level | Boss fight | Weapon of choice |
 |---|---|---|
-| 0 | 🚪 The front door | `ssh -p` |
-| 0 → 1 | 📜 The polite little file | `cat` |
+| 0 | The front door | `ssh -p` |
+| 0 → 1 | The polite little file | `cat` |
 | 1 → 2 | ➖ The file named `-` | `<` or `./` |
-| 2 → 3 | 🌌 Attack of the spaces | quotes and `--` |
-| 3 → 4 | 👻 The invisible file | `ls -a` |
-| 4 → 5 | 🕵️ Ten suspects, one human | `file` |
-| 5 → 6 | 🔍 Needle in a haystack | `find` |
-| 6 → 7 | 🌍 Needle in *every* haystack | `find /` |
+| 2 → 3 | Attack of the spaces | quotes and `--` |
+| 3 → 4 | The invisible file | `ls -a` |
+| 4 → 5 | Ten suspects, one human | `file` |
+| 5 → 6 | Needle in a haystack | `find` |
+| 6 → 7 | Needle in *every* haystack | `find /` |
 
 ---
 
-## 🚪 Level 0: Knock knock
+## Level 0: Knock knock
 
 **Password:** `bandit0` (the game hands you this one. Enjoy it, the freebies end here.)
 
@@ -29,17 +29,17 @@ Welcome, traveller! These are my notes from [OverTheWire Bandit](https://overthe
 - `ssh user@host` gives you a shell on a faraway machine, over an encrypted connection.
 - SSH normally knocks on door 22. `-p 2220` says "no, the *other* door".
 
-## 📜 Level 0 → 1: The polite little file
+## Level 0 → 1: The polite little file
 
 **The move:** there's a `readme` sitting in the home directory. It asks to be read. So: `cat readme`
 
 **Loot collected:**
-- `pwd` = where am I? `ls` = what's here? `cd` = take me there. `cat` = show me the insides. 🐈
+- `pwd` = where am I? `ls` = what's here? `cd` = take me there. `cat` = show me the insides.
 - Linux is picky about capitals: `readme` and `Readme` are total strangers.
 
 ## ➖ Level 1 → 2: The file named `-`
 
-Someone named a file `-`. Just `-`. Some people want to watch the world burn. 🔥
+Someone named a file `-`. Just `-`. Some people want to watch the world burn.
 
 **The move:** `cat < -` (or `cat ./-`)
 
@@ -48,19 +48,19 @@ Someone named a file `-`. Just `-`. Some people want to watch the world burn. �
 - `< -` makes the shell open the file and hand it to `cat`.
 - `./-` points to the same file in disguise, so `cat` knows it's a filename.
 
-## 🌌 Level 2 → 3: Attack of the spaces
+## Level 2 → 3: Attack of the spaces
 
 The file is called `--spaces in this filename--`. Spaces *and* dashes. A combo attack!
 
 **The move:** `cat < "--spaces in this filename--"` (or `cat -- "--spaces in this filename--"`)
 
 **Loot collected:**
-- The shell chops commands up at spaces, so without quotes `cat` receives a pile of confused little words. 🧩
+- The shell chops commands up at spaces, so without quotes `cat` receives a pile of confused little words.
 - Quotes (`"..."` or `'...'`) glue the name together. A backslash before each space works too.
 - Sneaky second trap: a name starting with `--` looks like an option. `--` means "no more options, I swear", and `./` in front also works.
 - Tab completion types the awkward bits for you. Tab is your friend. Love Tab.
 
-## 👻 Level 3 → 4: The invisible file
+## Level 3 → 4: The invisible file
 
 `ls` says there's nothing there. `ls` is lying.
 
@@ -69,21 +69,21 @@ The file is called `--spaces in this filename--`. Spaces *and* dashes. A combo a
 **Loot collected:**
 - A name starting with `.` is hidden from a plain `ls`.
 - `ls -a` shows everything, including `.` (right here) and `..` (one floor up).
-- Hidden just means "not listed by default". It's a curtain, not a lock. 🎭
+- Hidden just means "not listed by default". It's a curtain, not a lock.
 
-## 🕵️ Level 4 → 5: Ten suspects, one human
+## Level 4 → 5: Ten suspects, one human
 
 Ten files, `-file00` to `-file09`. Only one speaks human.
 
 **The move:** `file ./*` to interrogate all of them. Only one confessed to being `ASCII text`. Then `cat ./-file07`.
 
 **Loot collected:**
-- `file` judges by what's inside (such as magic bytes ✨), not by the name.
+- `file` judges by what's inside (such as magic bytes), not by the name.
 - The shell expands `*` into all the matching names *before* the command runs.
 - `./` stops dash-names from being mistaken for options.
-- `cat` a binary file and your terminal may start speaking alien. 👽 `reset` brings it home.
+- `cat` a binary file and your terminal may start speaking alien. `reset` brings it home.
 
-## 🔍 Level 5 → 6: Needle in a haystack
+## Level 5 → 6: Needle in a haystack
 
 **The move:** inside `inhere`, `find . -size 1033c ! -executable` coughs up `./maybehere07/.file2`
 
@@ -91,7 +91,7 @@ Ten files, `-file00` to `-file09`. Only one speaks human.
 
 | Spell ingredient | What it does |
 |---|---|
-| `find` | 🐕 the sniffer dog |
+| `find` | the sniffer dog |
 | `.` | search here and everything below |
 | `-size 1033c` | exactly 1033 bytes (`c` means bytes) |
 | `! -executable` | NOT executable (`!` flips the test) |
@@ -101,24 +101,26 @@ Ten files, `-file00` to `-file09`. Only one speaks human.
 - `ls -la` shows permissions, owner, group and size. `x` means executable.
 - `cat -- -file2` reads a file whose name starts with `-`.
 
-## 🌍 Level 6 → 7: Needle in *every* haystack
+## Level 6 → 7: Needle in *every* haystack
 
 The file is *somewhere on the server*. No pressure.
 
-**The move:** `find / -user bandit7 -group bandit6 -size 33c 2>/dev/null` gives exactly one path. `cat` it. 🎉
+**The move:** `find / -user bandit7 -group bandit6 -size 33c 2>/dev/null` gives exactly one path. `cat` it.
 
 **Loot collected:**
 - `/` searches the whole filesystem; `.` only searches from where you're standing.
 - `-user` and `-group` filter by owner and group. It's `bandit7`, one word.
 - Three streams: `0` input, `1` output, `2` errors (the complainer).
-- `2>/dev/null` throws the complaints (hello, `Permission denied` ×1000) into the void. 🕳️
+- `2>/dev/null` throws the complaints (hello, `Permission denied` ×1000) into the void.
 - Total silence? Remove `2>/dev/null` and hear the complainer out.
-- `>` **overwrites** a file, `<` reads from one. Never use `>` just to read, unless you enjoy heartbreak. 💔
+- `>` **overwrites** a file, `<` reads from one. Never use `>` just to read, unless you enjoy heartbreak.
 - `*` skips hidden files by default.
 - `cd` only enters directories. In `ls -l`, a line starting with `d` is a directory and `-` is a regular file.
 
 ---
 
-🚧 **To be continued...** more levels, more weird filenames, more tiny victories.
+ **To be continued...** more levels, more weird filenames, more tiny victories.
 
-Made with curiosity, `man` pages and a healthy fear of files named `-`. Game by the brilliant folks at [OverTheWire](https://overthewire.org/). Go play it!
+Made by me, with Claude helping to enhance my notes, because why not? And look at it now: so beautiful and convenient.
+
+The game is by the brilliant folks at [OverTheWire](https://overthewire.org/). Go play it!
