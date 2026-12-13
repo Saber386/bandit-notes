@@ -2,7 +2,7 @@
 
 Welcome, traveller! These are my notes from [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), a game where the treasure is a password and the dragon is a file called `-`.
 
-> 🚨 **Spoiler alert!** Solutions ahead. Wrestle with each level yourself first. The "aha!" is the best part, and I'd hate to steal yours.
+> 🚨 **Spoiler alert!** Solutions ahead (but no, I haven't given you the passwords 😜). Wrestle with each level yourself first. The "aha!" is the best part, and I'd hate to steal yours.
 
 ## 🗺️ The quest map
 
