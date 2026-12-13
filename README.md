@@ -1,6 +1,6 @@
 # Bandit notes
 
-Notes from [OverTheWire Bandit](https://overthewire.org/wargames/bandit/). **Spoiler warning:** try each level yourself before reading.
+Notes from [OverTheWire Bandit](https://overthewire.org/wargames/bandit/). **Spoiler warning:** try each level yourself (i havent given the passwords) 
 
 ## Level 0: logging in
 
